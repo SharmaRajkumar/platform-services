@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: interest-service-ingress
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: api.local
+      http:
+        paths:
+          - path: /api/interest-service
+            pathType: Prefix
+            backend:
+              service:
+                name: interest-service
+                port:
+                  number: 8080
